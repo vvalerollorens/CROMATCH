@@ -37,15 +37,17 @@ export function ownedCollectionPdf(
   fonts: OwnedPdfFonts,
   collection?: string,
   filter?: string,
+  mode: "owned" | "missing" = "owned",
 ) {
   const pdf = new jsPDF({ putOnlyUsedFonts: true });
   pdf.addFileToVFS("Nexo-Regular.ttf", fonts.regular);
   pdf.addFont("Nexo-Regular.ttf", "Nexo", "normal");
   pdf.addFileToVFS("Nexo-Bold.ttf", fonts.bold);
   pdf.addFont("Nexo-Bold.ttf", "Nexo", "bold");
+  const heading = mode === "missing" ? "Lo que me falta" : "Lo que tengo";
   const copies = rows.reduce((sum, row) => sum + row.quantity, 0);
   pdf.setProperties({
-    title: "NEXO - Lo que tengo",
+    title: `NEXO - ${heading}`,
     subject: collection ?? "Mi colección",
     creator: "NEXO",
   });
@@ -53,11 +55,11 @@ export function ownedCollectionPdf(
     pdf.setTextColor(35, 25, 38);
     pdf.setFont("Nexo", "bold");
     pdf.setFontSize(20);
-    pdf.text("NEXO / Lo que tengo", 15, 19);
+    pdf.text(`NEXO / ${heading}`, 15, 19);
     pdf.setFont("Nexo", "normal");
     pdf.setFontSize(9);
     pdf.text(
-      `${collection ?? "Mi colección"} · ${rows.length} ${rows.length === 1 ? "cromo" : "cromos"} · ${copies} ${copies === 1 ? "copia" : "copias"}`,
+      `${collection ?? "Mi colección"} · ${rows.length} ${rows.length === 1 ? "cromo" : "cromos"}${mode === "owned" ? ` · ${copies} ${copies === 1 ? "copia" : "copias"}` : ""}`,
       15,
       27,
     );
@@ -67,10 +69,11 @@ export function ownedCollectionPdf(
         15,
         33,
       );
+    pdf.text(new Date().toLocaleDateString("es-ES"), 195, 40, { align: "right" });
     pdf.setFont("Nexo", "bold");
     pdf.text("Nº", 15, 46);
     pdf.text("Nombre / equipo o apartado", 39, 46);
-    pdf.text("Copias", 195, 46, { align: "right" });
+    if (mode === "owned") pdf.text("Copias", 195, 46, { align: "right" });
     pdf.setDrawColor(210, 200, 210);
     pdf.line(15, 49, 195, 49);
   };
@@ -100,7 +103,7 @@ export function ownedCollectionPdf(
     pdf.setFontSize(10);
     pdf.text(codes, 15, y);
     pdf.text(names, 39, y);
-    pdf.text(String(row.quantity), 195, y, { align: "right" });
+    if (mode === "owned") pdf.text(String(row.quantity), 195, y, { align: "right" });
     pdf.setTextColor(100, 90, 100);
     pdf.setFontSize(8);
     pdf.text(details, 39, y + names.length * 5);

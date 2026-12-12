@@ -23,6 +23,7 @@ export function OwnedCollectionList({
   const [exportError, setExportError] = useState("");
   const quantities = new Map(inventory.map((i) => [i.sticker_id, i.quantity]));
   const owned = stickers.filter((s) => (quantities.get(s.id) ?? 0) > 0);
+  const missing = stickers.filter((s) => (quantities.get(s.id) ?? 0) <= 0);
   const groupOf = (s: Sticker) =>
     s.teams?.name ?? s.sticker_series?.name ?? "Otros cromos";
   const groups = [...new Set(owned.map(groupOf))];
@@ -33,8 +34,9 @@ export function OwnedCollectionList({
         `${s.official_code} ${s.name} ${groupOf(s)} ${s.sticker_series?.name ?? ""}`,
       ).includes(normalized(query.trim())),
   );
-  async function exportPdf() {
-    if (exporting || !rows.length) return;
+  async function exportPdf(mode: "owned" | "missing" = "owned") {
+    const selected = mode === "missing" ? missing : rows;
+    if (exporting || !selected.length) return;
     setExporting(true);
     setExportError("");
     try {
@@ -42,19 +44,20 @@ export function OwnedCollectionList({
         await import("@/lib/owned-pdf");
       const fonts = await loadOwnedPdfFonts();
       const pdf = ownedCollectionPdf(
-        rows.map((s) => ({
+        selected.map((s) => ({
           code: s.official_code,
           name: s.name,
           group: groupOf(s),
           edition: s.edition,
           variant: s.variant,
-          quantity: quantities.get(s.id)!,
+          quantity: quantities.get(s.id) ?? 0,
         })),
         fonts,
         collectionName,
-        [query.trim(), group].filter(Boolean).join(" · "),
+        mode === "owned" ? [query.trim(), group].filter(Boolean).join(" · ") : undefined,
+        mode,
       );
-      pdf.save("nexo-lo-que-tengo.pdf");
+      pdf.save(mode === "missing" ? "nexo-lo-que-me-falta.pdf" : "nexo-lo-que-tengo.pdf");
     } catch {
       setExportError(
         "No se ha podido crear el PDF. Puedes reintentarlo o consultar aquí toda la lista.",
@@ -87,6 +90,9 @@ export function OwnedCollectionList({
           onClick={() => void exportPdf()}
         >
           {exporting ? "Preparando PDF…" : "Descargar PDF"}
+        </button>
+        <button type="button" className="secondary" disabled={!missing.length || exporting} onClick={() => void exportPdf("missing")}>
+          Descargar PDF de faltantes ({missing.length})
         </button>
       </div>
       {exportError && <p role="alert">{exportError}</p>}
