@@ -324,7 +324,7 @@ test("índice completo de consulta, numeración y fuentes visibles", async ({
   const series = page.getByRole("group", {
     name: "Series especiales del álbum",
   });
-  await expect(series.getByRole("button")).toHaveCount(9);
+  await expect(series.getByRole("button")).toHaveCount(10);
   await series
     .getByRole("button", { name: "Ver Últimos Fichajes", exact: true })
     .click();

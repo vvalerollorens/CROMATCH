@@ -1,7 +1,7 @@
 {
   "collection": "LaLiga ESTE 2026–27",
   "season": "2026-27",
-  "consulted_at": "2026-11-08",
+  "consulted_at": "2026-12-13",
   "official_checklist_url": "https://www.panini.es//media/paniniFiles/Checklist_LALIGA_2026-27-4aED.pdf",
   "official_checklist_access": "Enlace indicado por el usuario. HTTP 403 desde el entorno de trabajo; pendiente de lectura.",
   "officially_complete": false,
@@ -21,9 +21,17 @@
     {
       "name": "HobbyRadar",
       "url": "https://hobbyradar.es/deportivas/liga-este-2026-27"
+    },
+    {
+      "name": "Magoland",
+      "url": "https://magoland.es/colecciones/liga-este-2026-27/"
+    },
+    {
+      "name": "De Cromos con JR — Checklist",
+      "url": "https://www.decromosconjr.es/liga-este-2026-27-listado-checklist/"
     }
   ],
-  "total": 661,
+  "total": 663,
   "sections": [
     {
       "id": "alaves",
@@ -20241,6 +20249,72 @@
               "source": 2,
               "number": "67",
               "name": "Rodri"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conmemorativos",
+      "label": "Cromos Conmemorativos",
+      "kind": "series",
+      "order": 29,
+      "entries": [
+        {
+          "id": "3a96c093-8650-4dd9-9b25-754c30d01b11",
+          "number": null,
+          "number_status": "unnumbered",
+          "name": "Esta colección pertenece a…",
+          "edition": null,
+          "variant": "base",
+          "review_status": "cross_checked",
+          "notes": [
+            "Revista Jugón 234; primera hoja, posición izquierda. Sin numeración impresa verificada."
+          ],
+          "sources": [
+            {
+              "source": 0,
+              "number": "1",
+              "name": "Esta colección pertenece a…"
+            },
+            {
+              "source": 4,
+              "number": "Izquierda",
+              "name": "Esta colección pertenece a…"
+            },
+            {
+              "source": 5,
+              "number": "Izquierda",
+              "name": "Esta colección pertenece a…"
+            }
+          ]
+        },
+        {
+          "id": "3a96c093-8650-4dd9-9b25-754c30d01b12",
+          "number": null,
+          "number_status": "unnumbered",
+          "name": "Escudos equipos Liga 2026-27",
+          "edition": null,
+          "variant": "base",
+          "review_status": "cross_checked",
+          "notes": [
+            "Revista Jugón 234; primera hoja, posición derecha. Sin numeración impresa verificada."
+          ],
+          "sources": [
+            {
+              "source": 0,
+              "number": "2",
+              "name": "Escudos equipos Liga 2026-27"
+            },
+            {
+              "source": 4,
+              "number": "Derecha",
+              "name": "Escudos equipos Liga 2026-27"
+            },
+            {
+              "source": 5,
+              "number": "Derecha",
+              "name": "Escudos equipos Liga 2026-27"
             }
           ]
         }

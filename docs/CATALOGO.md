@@ -50,3 +50,7 @@ Los veinte escudos SVG blancos se descargaron por petición expresa del usuario 
 ## Corrección de Elche 13B (9 de noviembre de 2026)
 
 Se publica John Chetauya, código 13B, con su UUID de consulta original `e600bc74-6af8-5347-a43e-2816737a1090`. La corroboración inicial no había unido las grafías John y Jon. Cromolista, Stickers.app y De Cromos con JR coinciden en equipo y número; se conservan los nombres originales en las fuentes y la edición permanece sin confirmar. La migración 007 añade la ficha y su revisión, sin modificar inventarios ni sustituir identificadores existentes. El inventario pasa de 654 a 655 fichas publicadas y siguen seis incidencias pendientes.
+
+## Actualización 13 de diciembre de 2026
+
+Se añaden los dos conmemorativos Jugón 234, contrastados con Cromolista, Magoland y JR. Catálogo: 663 referencias en 30 apartados; 658 fichas publicables, cinco pendientes. Sin alterar UUID ni inventarios anteriores. Las posiciones izquierda/derecha no se consideran números impresos.

@@ -36,10 +36,10 @@ describe("catálogo de consulta y escudos", () => {
       albumSections.filter((s) => s.kind === "team").map((s) => s.id),
     ).toEqual(seasonTeams.map((s) => s.id));
   });
-  it("incluye las nueve series y todos los registros de las fuentes consultadas sin declarar completitud oficial", () => {
-    expect(albumSections).toHaveLength(29);
-    expect(referenceStickers).toHaveLength(661);
-    expect(new Set(referenceStickers.map((s) => s.id)).size).toBe(661);
+  it("incluye las diez series y todos los registros de las fuentes consultadas sin declarar completitud oficial", () => {
+    expect(albumSections).toHaveLength(30);
+    expect(referenceStickers).toHaveLength(663);
+    expect(new Set(referenceStickers.map((s) => s.id)).size).toBe(663);
     expect(catalogueSummary.officiallyComplete).toBe(false);
     expect(catalogueSummary.review).toBe(5);
     expect(

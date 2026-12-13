@@ -20,20 +20,20 @@ it("aplica el esquema real una sola vez y rechaza cambios retroactivos sin modif
     query: (sql: string, args?: unknown[]) =>
       !args && sql.includes(";") ? db.exec(sql) : db.query(sql, args),
   };
-  expect(await applyMigrations(client, migrations)).toHaveLength(9);
+  expect(await applyMigrations(client, migrations)).toHaveLength(10);
   expect(await applyMigrations(client, migrations)).toEqual([]);
   await expect(
     applyMigrations(client, [{ ...migrations[0], checksum: "changed" }]),
   ).rejects.toThrow("MIGRATION_CHANGED");
   expect(
     (await db.query("select name from nexo_migrations.applied")).rows,
-  ).toHaveLength(9);
+  ).toHaveLength(10);
   expect(
     (await db.query("select * from public.collections")).rows,
   ).toHaveLength(1);
 });
 
-it("publica 655 fichas contrastadas y el 67 confirmado por el usuario, con IDs estables", async () => {
+it("publica 657 fichas contrastadas y el 67 confirmado por el usuario, con IDs estables", async () => {
   const rows = (
     await db.query<{
       id: string;
@@ -52,7 +52,7 @@ it("publica 655 fichas contrastadas y el 67 confirmado por el usuario, con IDs e
   expect(new Set(rows.map((s) => s.id))).toEqual(
     new Set(eligible.map((s) => s.id)),
   );
-  expect(rows).toHaveLength(656);
+  expect(rows).toHaveLength(658);
   expect(
     rows.every(
       (s) =>
@@ -74,13 +74,13 @@ it("publica 655 fichas contrastadas y el 67 confirmado por el usuario, con IDs e
   expect(
     (await db.query("select id from public.stickers where official_code='S/N'"))
       .rows,
-  ).toHaveLength(21);
+  ).toHaveLength(23);
   expect(
     (await db.query("select id from public.sticker_series")).rows,
-  ).toHaveLength(9);
+  ).toHaveLength(10);
   expect(
     (await db.query("select id from public.sticker_catalog_revisions")).rows,
-  ).toHaveLength(656);
+  ).toHaveLength(658);
   expect(
     (
       await db.query<{ catalog_status: string }>(
